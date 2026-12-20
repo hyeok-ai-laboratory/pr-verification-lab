@@ -2,7 +2,8 @@ import {readFileSync} from 'node:fs';
 import {risk,confirmed} from '../lib/policy.mjs';
 const env=process.env;
 const event=JSON.parse(readFileSync(env.GITHUB_EVENT_PATH));
-const n=event.number??event.issue.number;
+const n=event.workflow_run?.pull_requests?.[0]?.number??event.issue?.number;
+if(!Number.isSafeInteger(n)) throw Error("No attached PR");
 const api=async(path,body)=>{
   const res=await fetch('https://api.github.com/repos/'+env.GITHUB_REPOSITORY+'/'+path,{
     headers:{Authorization:'Bearer '+env.GH_TOKEN,'Content-Type':'application/json'},
