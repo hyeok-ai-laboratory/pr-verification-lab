@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+git diff --cached --check
+if [ -f .tools/gitleaks.exe ]; then scanner=.tools/gitleaks.exe; else scanner=gitleaks; fi
+"$scanner" git --staged --redact --no-banner .
+git diff --cached --name-only --diff-filter=ACMR | while IFS= read -r path; do
+  case "$path" in *.mjs) git show ":$path" | node --input-type=module --check ;; esac
+done

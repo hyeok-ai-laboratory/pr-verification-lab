@@ -1,0 +1,2 @@
+#!/bin/sh
+grep -Eq '^(feat|fix|docs|test|ci|chore|refactor|style|perf|build|revert)(\([^)]+\))?!?: .+' "$1" || { echo 'Use a Conventional Commit title'; exit 1; }
